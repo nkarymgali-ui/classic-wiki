@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #16233f;
+    --navy-2: #26395f;
+    --wedgwood: #6f8fb3;
+    --ivory: #f4eee0;
+    --ivory-dark: #e6dcc3;
+    --gold: #b08d3c;
+    --gold-light: #d9bc6a;
+    --ink: #2a2520;
+    --display: 'Cormorant SC', 'Palatino Linotype', Georgia, serif;
+    --body: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
+    /* меандр — греческий орнамент */
+    --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 18H18V2H4V14H12V8M18 18H20' fill='none' stroke='%23b08d3c' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+html { scroll-behavior: smooth; min-height: 100%; }
+
+body {
+    min-height: 100vh;
+    font-family: var(--body);
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--navy-2);
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 22px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 22px),
+        linear-gradient(to bottom, #1a2a4a, #2c4167 60%, #1a2a4a);
+    background-attachment: fixed;
+}
+
+::selection { background: var(--gold); color: #fff; }
+
+/* ---------- ШАПКА ---------- */
+.header {
+    background: linear-gradient(to bottom, #1d2d50, var(--navy));
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 12px 50px;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+}
+.header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -23px;
+    height: 20px;
+    background-image: var(--meander);
+    background-repeat: repeat-x;
+    background-color: var(--navy);
+    border-bottom: 3px solid var(--gold);
+}
+
+.aline { display: flex; align-items: center; gap: 14px; }
+
+.dd {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--ivory);
+}
+
+.logog {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--gold-light);
+    box-shadow: 0 0 0 4px var(--navy), 0 0 0 5px var(--gold);
+}
+
+.about { display: flex; flex-wrap: wrap; gap: 10px 36px; }
+
+.about-link {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-bottom: 1px solid transparent;
+    transition: color .4s, border-color .4s;
+}
+.about-link:hover { color: #fff; border-bottom-color: var(--gold-light); }
+
+/* ---------- СТАТЬЯ — МРАМОРНЫЙ ПОРТИК ---------- */
+main { padding: 60px 16px 50px; }
+
+article {
+    position: relative;
+    max-width: 1000px;
+    margin: 70px auto 0;
+    padding: 70px 56px 50px;
+    background:
+        radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.55), transparent 50%),
+        radial-gradient(ellipse at 85% 70%, rgba(176,141,60,.10), transparent 55%),
+        repeating-linear-gradient(115deg, transparent 0 140px, rgba(120,110,90,.05) 140px 141px),
+        var(--ivory);
+    border: 2px solid var(--gold);
+    outline: 1px solid var(--gold);
+    outline-offset: 7px;
+    box-shadow: 0 0 0 14px var(--ivory-dark), 0 0 0 16px var(--gold), 0 30px 60px rgba(0,0,0,.55);
+}
+
+/* фронтон над статьёй */
+article::before {
+    content: "";
+    position: absolute;
+    left: -16px; right: -16px;
+    top: -86px;
+    height: 70px;
+    background: var(--gold);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+article::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px;
+    top: -76px;
+    height: 58px;
+    background: linear-gradient(to bottom, var(--ivory-dark), var(--ivory));
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+section { width: 100%; }
+section + section {
+    margin-top: 44px;
+    padding-top: 40px;
+    position: relative;
+}
+section + section::before {
+    content: "\2756";
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    padding: 0 14px;
+    color: var(--gold);
+    font-size: 20px;
+    background: var(--ivory);
+}
+section + section::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    z-index: 0;
+}
+section + section::before { z-index: 1; }
+
+/* ---------- ТИПОГРАФИКА ---------- */
+h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: 3px;
+    margin-bottom: 26px;
+}
+h1::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 14px;
+    margin: 14px auto 0;
+    background:
+        linear-gradient(var(--gold), var(--gold)) center 2px / 100% 2px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) center 10px / 60% 1px no-repeat;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+h2::before, h2::after {
+    content: "";
+    flex: 1;
+    max-width: 120px;
+    height: 10px;
+    border-top: 2px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+h3 { font-size: 26px; letter-spacing: 1.5px; }
+
+p { text-align: justify; hyphens: auto; overflow-wrap: break-word; }
+p + p { margin-top: 14px; }
+
+.intro p:first-of-type::first-letter,
+.history p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--display);
+    font-size: 4.2em;
+    line-height: .8;
+    padding: 6px 12px 0 0;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--gold); transition: .5s; }
+
+/* ---------- ИЛЛЮСТРАЦИИ — В РАМАХ ---------- */
+img { max-width: 100%; display: block; }
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 18px;
+}
+.row p { flex: 1; }
+.row img {
+    flex-shrink: 0;
+    width: 300px;
+    height: 240px;
+    object-fit: cover;
+    padding: 8px;
+    background: var(--ivory);
+    border: 3px solid var(--gold);
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+    box-shadow: 8px 10px 22px rgba(40,30,10,.4);
+}
+
+/* ---------- ИНСТРУМЕНТЫ ---------- */
+.instruments {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 22px;
+}
+.instruments li {
+    position: relative;
+    padding: 22px 24px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.45);
+    border: 1px solid var(--gold);
+    box-shadow: inset 0 0 0 5px var(--ivory), inset 0 0 0 6px var(--gold-light);
+    font-size: 19px;
+    line-height: 1.5;
+}
+.instruments b {
+    display: block;
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+/* ---------- ПЕРИОДЫ ---------- */
+.periods {
+    list-style: none;
+    counter-reset: era;
+    margin-top: 24px;
+}
+.periods li {
+    counter-increment: era;
+    position: relative;
+    padding: 4px 0 22px 84px;
+    margin-bottom: 8px;
+    border-left: 2px solid var(--gold-light);
+    margin-left: 30px;
+}
+.periods li:last-child { border-left-color: transparent; }
+.periods li::before {
+    content: counter(era, upper-roman);
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--gold-light);
+    background: var(--navy);
+    border-radius: 50%;
+    border: 3px double var(--gold-light);
+    box-shadow: 0 0 0 4px var(--ivory);
+}
+.periods li { text-align: justify; }
+.periods b { font-family: var(--display); font-size: 25px; letter-spacing: 1px; color: var(--navy); }
+
+/* ---------- КОМПОЗИТОРЫ — КАМЕИ ---------- */
+.composers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 34px 30px;
+    margin-top: 28px;
+}
+.composer { text-align: center; }
+.composer h3 { margin: 16px 0 8px; }
+.composer p { text-align: center; font-size: 19px; line-height: 1.5; }
+
+.cameo {
+    width: 170px;
+    height: 215px;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 6px solid var(--wedgwood);
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+    box-shadow: inset 0 0 0 3px #fff, 0 10px 22px rgba(30,40,70,.45);
+}
+
+/* ---------- ПОДВАЛ ---------- */
+.footer {
+    margin-top: 40px;
+    padding: 36px 20px 30px;
+    text-align: center;
+    color: var(--gold-light);
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 3px;
+    background: var(--navy);
+    border-top: 3px solid var(--gold);
+    position: relative;
+}
+.footer::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -23px;
+    height: 20px;
+    background-image: var(--meander);
+    background-repeat: repeat-x;
+    background-color: var(--navy);
+    border-top: 3px solid var(--gold);
+}
+
+/* ---------- КОЛОННЫ ПО БОКАМ (на широких экранах) ---------- */
+@media (min-width: 1240px) {
+    main { position: relative; }
+    main::before, main::after {
+        content: "";
+        position: absolute;
+        top: 150px; bottom: 50px;
+        width: 56px;
+        background:
+            linear-gradient(to bottom, var(--ivory-dark) 0 22px, var(--gold) 22px 25px, transparent 25px),
+            linear-gradient(to top, var(--ivory-dark) 0 22px, var(--gold) 22px 25px, transparent 25px),
+            repeating-linear-gradient(to right, rgba(0,0,0,.18) 0 3px, transparent 3px 9px),
+            linear-gradient(to right, #cfc4a6, #fbf6e8 45%, #cfc4a6);
+        border-left: 2px solid var(--gold);
+        border-right: 2px solid var(--gold);
+        box-shadow: 0 0 0 6px var(--ivory-dark), 0 0 0 8px var(--gold), 6px 10px 22px rgba(0,0,0,.5);
+        opacity: .92;
+    }
+    main::before { left: calc(50% - 600px); }
+    main::after { right: calc(50% - 600px); }
+}
+
+/* ---------- ПЛАНШЕТ ---------- */
+@media (max-width: 900px) {
+    body { font-size: 19px; }
+    .header { padding: 12px 24px; }
+    article { padding: 56px 30px 40px; }
+    .row { flex-direction: column; }
+    .row img { width: 100%; max-width: 420px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 30px; }
+}
+
+/* ---------- ТЕЛЕФОН ---------- */
+@media (max-width: 600px) {
+    main { padding: 56px 10px 40px; }
+    .header { flex-direction: column; text-align: center; padding: 12px 14px; }
+    .about { justify-content: center; gap: 8px 22px; }
+    .dd { font-size: 24px; }
+    article { padding: 44px 18px 30px; box-shadow: 0 0 0 8px var(--ivory-dark), 0 0 0 10px var(--gold), 0 20px 40px rgba(0,0,0,.5); outline: none; }
+    p { text-align: left; hyphens: manual; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 25px; gap: 10px; }
+    h2::before, h2::after { max-width: 40px; }
+    .instruments, .composers { grid-template-columns: 1fr; }
+    .periods li { padding-left: 52px; margin-left: 24px; text-align: left; }
+    .periods li::before { width: 46px; height: 46px; font-size: 17px; left: -24px; }
+}
+
+@media (max-width: 380px) {
+    .about-link { font-size: 19px; }
+}
